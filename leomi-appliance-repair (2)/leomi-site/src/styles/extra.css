@@ -1,0 +1,145 @@
+/* ==========================================================================
+   Additional content styles: deeper service pages and the new information pages
+   ========================================================================== */
+
+/* Home: coverage photo replaces the old map */
+.areas__photo { position: relative; }
+.areas__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+.areas__photo-note {
+  position: absolute; left: 16px; right: 16px; bottom: 16px;
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 14px 16px; border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.95); box-shadow: var(--shadow);
+  color: var(--navy-deep);
+}
+.areas__photo-note svg { flex: none; margin-top: 3px; color: var(--gold-dark); }
+.areas__photo-note strong { display: block; font-family: var(--font-display); }
+.areas__photo-note small { display: block; margin-top: 2px; font-size: 0.88rem; color: var(--text-2); font-weight: 600; }
+
+/* Symptom guide cards */
+.symptom-grid { display: grid; gap: 18px; grid-template-columns: 1fr; max-width: 1080px; margin-inline: auto; }
+@media (min-width: 760px) { .symptom-grid { grid-template-columns: repeat(2, 1fr); } }
+.symptom {
+  height: 100%; padding: 22px 24px; border-radius: var(--radius-lg);
+  background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+  border-left: 4px solid var(--gold);
+}
+.symptom h3 { font-size: 1.12rem; color: var(--navy-deep); }
+.symptom p { margin: 10px 0 0; font-size: 0.97rem; color: var(--text-2); }
+.symptom p strong { color: var(--navy-deep); }
+.symptom__next { padding-top: 10px; border-top: 1px dashed var(--line); }
+
+/* Two checklists side by side */
+.checklists { display: grid; gap: 22px; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .checklists { grid-template-columns: 1fr 1fr; gap: 28px; } }
+.checklist, .care-box {
+  padding: 28px; border-radius: var(--radius-lg); background: #fff;
+  border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+}
+.checklist__icon {
+  display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 16px;
+  border-radius: 16px; background: var(--navy); color: var(--gold); flex: none;
+}
+.checklist__icon--warn { background: #b3281a; color: #fff; }
+.checklist__title, .care-box h3 { font-size: 1.3rem; color: var(--navy-deep); }
+.checklist ul, .care-box ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; }
+.checklist li, .care-box li { display: flex; align-items: flex-start; gap: 12px; font-weight: 600; }
+.checklist li svg, .care-box li svg { flex: none; margin-top: 3px; color: var(--gold-dark); }
+.checklist__note { margin: 18px 0 0; font-size: 0.95rem; }
+.checklist__note a, .repair-replace a { color: var(--navy); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+
+.care-split { display: grid; gap: 22px; grid-template-columns: 1fr; max-width: 1080px; margin-inline: auto; }
+@media (min-width: 900px) { .care-split { grid-template-columns: 1fr 1fr; gap: 28px; } }
+.care-box--warn { border-color: rgba(192, 57, 43, 0.4); background: rgba(192, 57, 43, 0.04); }
+.care-box--warn li svg { color: #b3281a; }
+
+.repair-replace {
+  display: flex; gap: 20px; align-items: flex-start; max-width: 1080px; margin: 28px auto 0;
+  padding: 26px 28px; border-radius: var(--radius-lg); background: var(--navy-deep); color: rgba(255, 255, 255, 0.86);
+}
+.repair-replace .checklist__icon { background: var(--gold); color: var(--navy-deep); margin: 0; }
+.repair-replace h3 { color: #fff; font-size: 1.25rem; }
+.repair-replace p { margin: 8px 0 0; }
+.repair-replace a { color: var(--gold-light); }
+@media (max-width: 560px) { .repair-replace { flex-direction: column; } }
+
+/* Generic content blocks for the new info pages */
+.info-grid { display: grid; gap: 20px; grid-template-columns: 1fr; max-width: 1080px; margin-inline: auto; }
+@media (min-width: 700px) { .info-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .info-grid--three { grid-template-columns: repeat(3, 1fr); } }
+.info-card {
+  height: 100%; padding: 26px; border-radius: var(--radius-lg); background: #fff;
+  border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s;
+}
+.info-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: rgba(201, 173, 117, 0.6); }
+.info-card h3 { font-size: 1.18rem; color: var(--navy-deep); }
+.info-card p { margin: 8px 0 0; color: var(--text-2); font-size: 0.98rem; }
+.info-card ul { margin: 12px 0 0; padding-left: 1.1em; display: grid; gap: 6px; color: var(--text-2); font-size: 0.97rem; }
+.info-card .checklist__icon { margin-bottom: 14px; }
+
+.long-steps { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: 22px; max-width: 920px; counter-reset: ls; }
+.long-step {
+  position: relative; padding: 26px 26px 26px 88px; border-radius: var(--radius-lg);
+  background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+}
+.long-step::before {
+  counter-increment: ls; content: counter(ls);
+  position: absolute; left: 24px; top: 24px; display: grid; place-items: center;
+  width: 44px; height: 44px; border-radius: 50%; background: var(--navy-deep); color: var(--gold-light);
+  font-family: var(--font-display); font-weight: 800; font-size: 1.15rem;
+}
+.long-step h3 { font-size: 1.25rem; color: var(--navy-deep); }
+.long-step p { margin: 8px 0 0; color: var(--text-2); }
+.long-step ul { margin: 10px 0 0; padding-left: 1.1em; display: grid; gap: 4px; color: var(--text-2); }
+@media (max-width: 560px) {
+  .long-step { padding: 74px 20px 22px; }
+  .long-step::before { left: 20px; top: 20px; }
+}
+
+.pill-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 0; padding: 0; list-style: none; }
+.pill-row li {
+  padding: 12px 22px; border-radius: 999px; background: #fff; border: 1px solid var(--line);
+  font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; color: var(--navy-deep); box-shadow: var(--shadow-sm);
+}
+
+.where-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); border: 1px solid var(--line); }
+.where-table th, .where-table td { text-align: left; padding: 16px 18px; vertical-align: top; border-bottom: 1px solid var(--line); }
+.where-table th { background: var(--navy-deep); color: #fff; font-family: var(--font-display); font-size: 0.95rem; }
+.where-table tr:last-child td { border-bottom: 0; }
+.where-table td:first-child { font-weight: 800; color: var(--navy-deep); white-space: nowrap; }
+.table-scroll { overflow-x: auto; max-width: 1000px; margin-inline: auto; }
+
+.resource-grid { display: grid; gap: 18px; grid-template-columns: 1fr; max-width: 1080px; margin-inline: auto; }
+@media (min-width: 700px) { .resource-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .resource-grid { grid-template-columns: repeat(4, 1fr); } }
+.resource {
+  display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 24px; border-radius: var(--radius-lg);
+  background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm); color: inherit; text-decoration: none;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s;
+}
+.resource:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: rgba(201, 173, 117, 0.7); }
+.resource h3 { font-size: 1.15rem; color: var(--navy-deep); }
+.resource p { margin: 0; color: var(--text-2); font-size: 0.96rem; flex: 1; }
+.resource__link { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: var(--navy); }
+.resource .checklist__icon { margin-bottom: 4px; }
+
+.guide-anchor-nav { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 0 0 36px; padding: 0; list-style: none; }
+.guide-anchor-nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px;
+  background: #fff; border: 1px solid var(--line); font-weight: 800; color: var(--navy-deep); text-decoration: none;
+}
+.guide-anchor-nav a:hover { background: var(--navy-deep); color: #fff; }
+.guide-block { max-width: 1000px; margin: 0 auto 34px; padding: 28px; border-radius: var(--radius-lg); background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+.guide-block__head { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+.guide-block__head .checklist__icon { margin: 0; }
+.guide-block h2 { font-size: 1.5rem; color: var(--navy-deep); }
+.guide-block h3 { margin-top: 22px; font-size: 1.05rem; color: var(--navy-deep); }
+.guide-block ul { margin: 10px 0 0; padding-left: 1.1em; display: grid; gap: 8px; color: var(--text-2); }
+.guide-block__link { display: inline-flex; margin-top: 18px; font-weight: 800; color: var(--navy); }
+
+.note-band { max-width: 920px; margin: 28px auto 0; }
+
+/* Cards sitting inside a navy section must keep dark text (they inherited white and vanished) */
+.section--navy .problem { color: var(--navy-deep); }
+.section--navy .problem span { color: var(--navy-deep); }

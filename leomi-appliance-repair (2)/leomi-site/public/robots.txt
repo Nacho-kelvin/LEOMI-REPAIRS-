@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://leomiappliances.vercel.app/sitemap.xml
