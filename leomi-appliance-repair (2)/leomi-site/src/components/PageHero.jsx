@@ -59,7 +59,7 @@ export default function PageHero({ eyebrow, title, text, breadcrumbs = [], child
           <span className="orbit orbit--b" aria-hidden="true" />
           {image ? (
             <div className="page-hero__media">
-              <img src={image} alt={imageAlt} style={{ objectPosition: imagePosition }} />
+              <img src={image} alt={imageAlt} decoding="async" fetchpriority="high" style={{ objectPosition: imagePosition }} />
             </div>
           ) : (
             <div className="page-hero__emblem"><img src={emblem} alt="" width="480" height="369" /></div>

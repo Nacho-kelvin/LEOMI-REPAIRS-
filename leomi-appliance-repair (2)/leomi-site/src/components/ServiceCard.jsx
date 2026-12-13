@@ -14,7 +14,7 @@ export default function ServiceCard({ service, variant = 'compact', reverse = fa
     return (
       <article className={`service-row${reverse ? ' service-row--reverse' : ''}`}>
         <Link to={service.path} className="service-row__media" aria-label={`View ${service.name}`} tabIndex={-1}>
-          <img src={service.image} alt={service.imageAlt} loading="lazy" style={{ objectPosition: service.imagePosition }} />
+          <img src={service.image} alt={service.imageAlt} loading="lazy" decoding="async" style={{ objectPosition: service.imagePosition }} />
           <span className="service-row__badge"><Icon size={24} strokeWidth={1.8} aria-hidden="true" /></span>
         </Link>
         <div className="service-row__body">
@@ -39,7 +39,7 @@ export default function ServiceCard({ service, variant = 'compact', reverse = fa
     <Link to={service.path} className="service-card" aria-label={`${service.name}: view service`}>
       <span className="service-card__media">
         <span className="service-card__img">
-          <img src={service.image} alt={service.imageAlt} loading="lazy" width="800" height="500" style={{ objectPosition: service.imagePosition }} />
+          <img src={service.image} alt={service.imageAlt} loading="lazy" decoding="async" width="800" height="500" style={{ objectPosition: service.imagePosition }} />
         </span>
         <span className="service-card__badge"><Icon size={26} strokeWidth={1.8} aria-hidden="true" /></span>
       </span>

@@ -83,7 +83,7 @@ export default function ServicePage({ slug }) {
           </Reveal>
           <Reveal className="split__media" x={30} y={0}>
             <div className="photo-frame photo-frame--landscape">
-              <img src={service.secondaryImage} alt={service.secondaryAlt} loading="lazy" style={{ objectPosition: service.secondaryPosition }} />
+              <img src={service.secondaryImage} alt={service.secondaryAlt} loading="lazy" decoding="async" style={{ objectPosition: service.secondaryPosition }} />
             </div>
           </Reveal>
         </div>

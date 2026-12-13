@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://leomiappliances.vercel.app/sitemap.xml
+Sitemap: https://leomi-repair.vercel.app/sitemap.xml
