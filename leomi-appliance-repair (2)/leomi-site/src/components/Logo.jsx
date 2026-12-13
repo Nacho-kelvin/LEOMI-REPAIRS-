@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import logo240 from '../assets/images/leomi-emblem-240.webp'
 import logo480 from '../assets/images/leomi-emblem-480.webp'
 import logo960 from '../assets/images/leomi-emblem-960.webp'
 
@@ -13,7 +14,7 @@ export default function Logo({ className = '', onClick, size = 'header' }) {
     <Link to="/" className={`logo logo--${size} ${className}`} onClick={onClick} aria-label="LEOMI Appliances home">
       <img
         src={logo480}
-        srcSet={`${logo480} 480w, ${logo960} 960w`}
+        srcSet={`${logo240} 240w, ${logo480} 480w, ${logo960} 960w`}
         sizes={size === 'footer' ? '190px' : '90px'}
         alt="LEOMI Appliances logo"
         width="480"
