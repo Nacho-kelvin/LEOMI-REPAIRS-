@@ -9,6 +9,7 @@ import './styles/components.css'
 import './styles/pages.css'
 import './styles/home.css'
 import './styles/extra.css'
+import './styles/booking.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

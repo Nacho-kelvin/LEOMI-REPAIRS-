@@ -18,7 +18,7 @@ export const STATS = [
   { id: 'years', icon: 'Award', value: 7, label: 'Years in the appliance repair business' },
   { id: 'appliances', icon: 'Wrench', value: SERVICES.length, label: 'Appliance categories repaired' },
   { id: 'areas', icon: 'MapPin', value: areaCount, label: 'Towns, estates and areas across Nairobi and Kiambu' },
-  { id: 'days', icon: 'CalendarDays', value: 6, label: 'Days a week open, Sunday emergencies too' },
+  { id: 'days', icon: 'CalendarDays', value: 7, label: 'Days a week open, Sundays included' },
   // ---- placeholders: fill in with real figures to show them ----
   { id: 'customers', icon: 'Users', value: null, suffix: '+', label: 'Customers served' },
   { id: 'satisfaction', icon: 'ThumbsUp', value: null, suffix: '%', label: 'Customer satisfaction' },

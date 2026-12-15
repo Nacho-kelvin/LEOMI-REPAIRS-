@@ -58,7 +58,7 @@ function render(page) {
 
   const h1 = page.title || 'Appliance Repair in Nairobi & Kiambu'
   const fallback = `<div id="seo-fallback" hidden><h1>${esc(h1)}</h1><p>${esc(page.description)}</p>` +
-    `<p>Call <a href="tel:+254796844777">0796 844 777</a> or <a href="https://wa.me/254796844777">WhatsApp us</a>. Monday to Saturday, 7:00 AM to 7:00 PM.</p>` +
+    `<p>Call <a href="tel:+254796844777">0796 844 777</a> or <a href="https://wa.me/254796844777">WhatsApp us</a>. Every day, 7:00 AM to 10:00 PM.</p>` +
     `<nav aria-label="Site pages"><ul>${NAV.map(([p, l]) => `<li><a href="${p}">${esc(l)}</a></li>`).join('')}` +
     `${serviceLinks.map((s) => `<li><a href="${s.path}">${esc(s.title)}</a></li>`).join('')}</ul></nav></div>`
   return html.replace('<div id="root"></div>', `<div id="root">${fallback}</div>`)

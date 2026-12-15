@@ -19,7 +19,7 @@ const STEPS = [
   },
   {
     title: 'We confirm and book your visit',
-    text: 'We reply to confirm that your area is within our coverage and agree a visit time that suits you. We work Monday to Saturday, with Sunday kept for emergency call-outs.',
+    text: 'We reply to confirm that your area is within our coverage and agree a visit time that suits you. We work every day of the week, 7:00 AM to 10:00 PM, Sundays included.',
     points: ['You choose a convenient time', 'We tell you what to expect before we arrive', 'You can ask us anything before the visit'],
   },
   {
@@ -56,7 +56,7 @@ const FAQ = [
   { q: 'Do you charge just for coming to look?', a: 'We explain how our quotes work on our pricing page. In short, you will always know the cost of the repair before work starts. Ask us when you book if you want to confirm the details for your case.' },
   { q: 'Do I need to be at home during the visit?', a: 'It is best if you or someone you trust is there, so the technician can show you the fault and agree the repair with you before it begins.' },
   { q: 'What if the appliance cannot be repaired?', a: 'We will tell you honestly. If repair does not make sense, we explain why so you can decide what to do next.' },
-  { q: 'Can you work on Sundays?', a: 'Sundays are kept for emergency call-outs. Contact us and tell us what the emergency is, and we will do our best to help.' },
+  { q: 'Can you work on Sundays?', a: 'Yes. We are open every day, including Sundays, from 7:00 AM to 10:00 PM. Book a time online, or call or WhatsApp us.' },
   { q: 'Can I book for someone else, for example a family member?', a: 'Yes. Give us their contact details and the location, and tell us the best time to reach them.' },
 ]
 

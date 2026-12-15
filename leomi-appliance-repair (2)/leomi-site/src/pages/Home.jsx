@@ -1,4 +1,4 @@
-import { ArrowRight, Power, Snowflake, CalendarCheck, CheckCircle2, Award, ClipboardCheck, MapPin, MessageCircle, MessageSquareText, Quote, Star, ShieldCheck, Wrench } from 'lucide-react'
+import { ArrowRight, Clock, CalendarCheck, CheckCircle2, Award, ClipboardCheck, MapPin, MessageCircle, MessageSquareText, Quote, Star, ShieldCheck, Wrench } from 'lucide-react'
 import Seo from '../components/Seo'
 import Button from '../components/Button'
 import WhatsAppButton from '../components/WhatsAppButton'
@@ -8,7 +8,6 @@ import Reveal, { Stagger, StaggerItem } from '../components/Reveal'
 import Slider from '../components/Slider'
 import StatsCounter from '../components/StatsCounter'
 import FeedbackForm from '../components/FeedbackForm'
-import HeroSlideshow from '../components/HeroSlideshow'
 import CountUp from '../components/CountUp'
 import FaultTabs from '../components/FaultTabs'
 import FAQAccordion from '../components/FAQAccordion'
@@ -16,6 +15,8 @@ import ResourceLinks from '../components/ResourceLinks'
 import { FAQS } from '../data/faqs'
 import { getIcon } from '../components/icons'
 import { IMAGES } from '../assets/images'
+import BookingCalendar from '../components/BookingCalendar'
+import { useBooking } from '../components/BookingProvider'
 import { SERVICES, WHY_CHOOSE, HOW_IT_WORKS } from '../data/services'
 import { SERVICE_AREAS, SITE, TESTIMONIALS, whatsappLink } from '../config/site'
 
@@ -27,19 +28,8 @@ const HERO_FACTS = [
   { icon: MapPin, text: 'Nairobi and Kiambu County' },
 ]
 
-// Slide 0 is the portrait (never overlaid). The rest are the appliances we repair, linking to their pages.
-const HERO_SLIDES = [
-  {
-    src: IMAGES.technician,
-    alt: 'Leomi appliance repair technician in navy overalls and a blue hard hat, standing beside a washing machine and refrigerator',
-  },
-  ...['refrigerator-repair', 'washing-machine-repair', 'oven-cooktop-repair', 'air-conditioner-repair'].map((slug) => {
-    const sv = SERVICES.find((x) => x.slug === slug)
-    return { src: sv.image, alt: sv.imageAlt, position: sv.imagePosition, label: sv.name, icon: sv.icon, to: sv.path }
-  }),
-]
-
 export default function Home() {
+  const { openBooking } = useBooking()
   return (
     <>
       <Seo
@@ -66,8 +56,9 @@ export default function Home() {
             <p className="hero__text">
               Reliable, professional and affordable appliance repair services to keep your home running smoothly.
             </p>
+            <p className="hero__open"><Clock size={16} aria-hidden="true" /> Open every day, including Sundays, 7:00 AM to 10:00 PM</p>
             <div className="hero__actions">
-              <Button href="#book" size="lg" icon={CalendarCheck}>Book a Repair</Button>
+              <Button href="#booking" size="lg" icon={CalendarCheck} onClick={(e) => { e.preventDefault(); openBooking() }}>Book an Appointment</Button>
               <WhatsAppButton size="lg" message="Hello Leomi, I would like to book an appliance repair. Please assist me.">
                 Chat With Us on WhatsApp
               </WhatsAppButton>
@@ -79,22 +70,8 @@ export default function Home() {
             </dl>
           </div>
 
-          <div className="hero__media">
-            <div className="hero__stage">
-              <span className="orbit orbit--a" aria-hidden="true" />
-              <span className="orbit orbit--b" aria-hidden="true" />
-              <div className="hero__photo">
-                <HeroSlideshow slides={HERO_SLIDES} />
-              </div>
-              <div className="float-card float-card--brand" aria-hidden="true">
-                <span className="float-card__dot"><Wrench size={18} /></span>
-                <span><strong>Leomi Appliances</strong><small>{SITE.tagline}</small></span>
-              </div>
-              <span className="float-tile float-tile--gold" aria-hidden="true"><Power size={26} /></span>
-              <span className="float-tile float-tile--white" aria-hidden="true"><Snowflake size={24} /></span>
-              <span className="float-tile float-tile--white2" aria-hidden="true"><ShieldCheck size={24} /></span>
-              <div className="float-chip" aria-hidden="true"><MapPin size={15} /> Nairobi and Kiambu County</div>
-            </div>
+          <div className="hero__media hero__media--booking">
+            <BookingCalendar />
           </div>
         </div>
       </section>
