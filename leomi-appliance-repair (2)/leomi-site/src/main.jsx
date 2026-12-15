@@ -10,6 +10,7 @@ import './styles/pages.css'
 import './styles/home.css'
 import './styles/extra.css'
 import './styles/booking.css'
+import './styles/hero-photo.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
