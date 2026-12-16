@@ -27,12 +27,8 @@ const HERO_FACTS = [
   { icon: MapPin, text: 'Nairobi and Kiambu County' },
 ]
 
-// Lead with the technician portrait, then show actual repair work with links to relevant services.
+// The technician portrait is reserved for the About page; the hero shows actual repair work.
 const HERO_SLIDES = [
-  {
-    src: IMAGES.technician,
-    alt: 'Leomi appliance repair technician in navy overalls and a blue hard hat, standing beside a washing machine and refrigerator',
-  },
   {
     src: IMAGES.workFridge,
     alt: 'Leomi technician inspecting the inside of a refrigerator during a repair visit',
@@ -262,8 +258,8 @@ export default function Home() {
           <Reveal as="figure" x={-28} y={0} className="about__figure">
             <div className="about__photo">
               <img
-                src={IMAGES.technician}
-                alt="Portrait of the Leomi technician in navy overalls with a lanyard and a blue hard hat, holding a screwdriver"
+                src={IMAGES.workFridge}
+                alt="Leomi technician inspecting the inside of a refrigerator during a repair visit"
                 width="900"
                 height="1200"
                 loading="lazy"
