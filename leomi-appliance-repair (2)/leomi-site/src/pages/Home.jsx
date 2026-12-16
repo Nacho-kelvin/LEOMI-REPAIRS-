@@ -258,8 +258,8 @@ export default function Home() {
           <Reveal as="figure" x={-28} y={0} className="about__figure">
             <div className="about__photo">
               <img
-                src={IMAGES.workFridge}
-                alt="Leomi technician inspecting the inside of a refrigerator during a repair visit"
+                src={IMAGES.technician}
+                alt="Portrait of the Leomi technician in navy overalls with a lanyard and a blue hard hat, holding a screwdriver"
                 width="900"
                 height="1200"
                 loading="lazy"
