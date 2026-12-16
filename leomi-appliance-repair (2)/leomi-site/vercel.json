@@ -5,6 +5,17 @@
       "has": [
         {
           "type": "host",
+          "value": "leomiappliancerepair.co.ke"
+        }
+      ],
+      "destination": "https://www.leomiappliancerepair.co.ke/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
           "value": "leomi-repair.vercel.app"
         }
       ],

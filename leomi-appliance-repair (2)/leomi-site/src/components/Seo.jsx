@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 
 const BRAND = 'Leomi Appliances'
+const ORIGIN = 'https://www.leomiappliancerepair.co.ke'
 const DEFAULT_DESC =
   'Professional appliance repair in Nairobi and Kiambu: fridges, washing machines, air conditioners, microwaves, ovens and cooktops. Call or WhatsApp 0796 844 777.'
 
@@ -24,6 +25,17 @@ function setCanonical(href) {
   el.setAttribute('href', href)
 }
 
+function setAlternate(href) {
+  let el = document.head.querySelector('link[rel="alternate"][hreflang="en-KE"]')
+  if (!el) {
+    el = document.createElement('link')
+    el.setAttribute('rel', 'alternate')
+    el.setAttribute('hreflang', 'en-KE')
+    document.head.appendChild(el)
+  }
+  el.setAttribute('href', href)
+}
+
 /**
  * Sets the document title, description, canonical URL, Open Graph and Twitter tags for the current page.
  * `jsonLd` (object or array) adds page-specific structured data and removes it again on navigation.
@@ -31,9 +43,8 @@ function setCanonical(href) {
 export default function Seo({ title, description = DEFAULT_DESC, path = '/', image = '/og-image.jpg', noindex = false, jsonLd }) {
   useEffect(() => {
     const fullTitle = title ? `${title} | ${BRAND}` : `${BRAND} | Appliance Repair in Nairobi & Kiambu`
-    const origin = window.location.origin
-    const url = origin + path
-    const img = image.startsWith('http') ? image : origin + image
+    const url = ORIGIN + (path === '/' ? '/' : path)
+    const img = image.startsWith('http') ? image : ORIGIN + image
 
     document.title = fullTitle
     setMeta('name', 'description', description)
@@ -50,6 +61,7 @@ export default function Seo({ title, description = DEFAULT_DESC, path = '/', ima
     setMeta('name', 'twitter:description', description)
     setMeta('name', 'twitter:image', img)
     setCanonical(url)
+    setAlternate(url)
 
     let script
     if (jsonLd) {

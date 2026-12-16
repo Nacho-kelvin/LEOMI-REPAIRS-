@@ -12,7 +12,7 @@ import CTASection from '../../components/CTASection'
 import Reveal, { Stagger, StaggerItem } from '../../components/Reveal'
 import { getIcon } from '../../components/icons'
 import { getService, WHY_CHOOSE } from '../../data/services'
-import { SITE, telLink } from '../../config/site'
+import { SITE, SITE_ORIGIN, telLink } from '../../config/site'
 
 /** Shared template for the five individual service pages. */
 export default function ServicePage({ slug }) {
@@ -44,9 +44,9 @@ export default function ServicePage({ slug }) {
             '@context': 'https://schema.org',
             '@type': 'BreadcrumbList',
             itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Home', item: `${window.location.origin}/` },
-              { '@type': 'ListItem', position: 2, name: 'Services', item: `${window.location.origin}/services` },
-              { '@type': 'ListItem', position: 3, name: service.name, item: `${window.location.origin}${service.path}` },
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+              { '@type': 'ListItem', position: 2, name: 'Services', item: `${SITE_ORIGIN}/services` },
+              { '@type': 'ListItem', position: 3, name: service.name, item: `${SITE_ORIGIN}${service.path}` },
             ],
           },
         ]}
