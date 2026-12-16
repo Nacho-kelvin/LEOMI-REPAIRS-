@@ -56,7 +56,7 @@ const FAQ = [
   { q: 'Do you charge just for coming to look?', a: 'We explain how our quotes work on our pricing page. In short, you will always know the cost of the repair before work starts. Ask us when you book if you want to confirm the details for your case.' },
   { q: 'Do I need to be at home during the visit?', a: 'It is best if you or someone you trust is there, so the technician can show you the fault and agree the repair with you before it begins.' },
   { q: 'What if the appliance cannot be repaired?', a: 'We will tell you honestly. If repair does not make sense, we explain why so you can decide what to do next.' },
-  { q: 'Can you work on Sundays?', a: 'Yes. We are open every day, including Sundays, from 7:00 AM to 10:00 PM. Book a time online, or call or WhatsApp us.' },
+  { q: 'Can you work on Sundays?', a: 'Yes. We are open every day, including Sundays, from 7:00 AM to 10:00 PM. Call or WhatsApp us and we will agree a time.' },
   { q: 'Can I book for someone else, for example a family member?', a: 'Yes. Give us their contact details and the location, and tell us the best time to reach them.' },
 ]
 

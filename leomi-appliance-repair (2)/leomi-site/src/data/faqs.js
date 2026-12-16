@@ -76,7 +76,7 @@ export const FAQS = [
   },
   {
     q: 'Do you work on Sundays?',
-    a: 'Yes. We work every day of the week, including Sundays, from 7:00 AM to 10:00 PM. Book an appointment online, or call or WhatsApp us.',
+    a: 'Yes. We work every day of the week, Sunday to Saturday, from 7:00 AM to 10:00 PM. Call or WhatsApp us and we will agree a time that suits you.',
   },
   {
     q: 'How can I keep my appliances working longer?',
@@ -84,6 +84,6 @@ export const FAQS = [
   },
   {
     q: 'How can I contact Leomi?',
-    a: `Call or WhatsApp ${SITE.phoneDisplay}, email ${SITE.email} or use the contact form. We are open every day, Monday to Sunday, from 7:00 AM to 10:00 PM.`,
+    a: `Call or WhatsApp ${SITE.phoneDisplay}, email ${SITE.email} or use the contact form. We are open every day, Sunday to Saturday, from 7:00 AM to 10:00 PM.`,
   },
 ]

@@ -1,4 +1,4 @@
-import { ArrowRight, Clock, CalendarCheck, CheckCircle2, Award, ClipboardCheck, MapPin, MessageCircle, MessageSquareText, Quote, Star, ShieldCheck, Wrench } from 'lucide-react'
+import { ArrowRight, Power, Snowflake, CalendarCheck, CheckCircle2, Award, ClipboardCheck, MapPin, MessageCircle, MessageSquareText, Quote, Star, ShieldCheck, Wrench } from 'lucide-react'
 import Seo from '../components/Seo'
 import Button from '../components/Button'
 import WhatsAppButton from '../components/WhatsAppButton'
@@ -8,6 +8,7 @@ import Reveal, { Stagger, StaggerItem } from '../components/Reveal'
 import Slider from '../components/Slider'
 import StatsCounter from '../components/StatsCounter'
 import FeedbackForm from '../components/FeedbackForm'
+import HeroSlideshow from '../components/HeroSlideshow'
 import CountUp from '../components/CountUp'
 import FaultTabs from '../components/FaultTabs'
 import FAQAccordion from '../components/FAQAccordion'
@@ -15,9 +16,6 @@ import ResourceLinks from '../components/ResourceLinks'
 import { FAQS } from '../data/faqs'
 import { getIcon } from '../components/icons'
 import { IMAGES } from '../assets/images'
-import BookingSection from '../components/BookingSection'
-import HeroPhotoSlider from '../components/HeroPhotoSlider'
-import { useBooking } from '../components/BookingProvider'
 import { SERVICES, WHY_CHOOSE, HOW_IT_WORKS } from '../data/services'
 import { SERVICE_AREAS, SITE, TESTIMONIALS, whatsappLink } from '../config/site'
 
@@ -29,32 +27,19 @@ const HERO_FACTS = [
   { icon: MapPin, text: 'Nairobi and Kiambu County' },
 ]
 
-// Real jobs are shown as framed portraits (sharp, never stretched) over a blurred copy of the same photo on
-// wide screens, and edge to edge on phones. Landscape stock photos fill the frame on every screen.
-const frame = (src, small, ratio, position, alt) => ({
-  fit: 'frame',
-  src,
-  srcSet: `${small} 640w, ${src} 1000w`,
-  sizes: '(min-width: 900px) 520px, 100vw',
-  ratio,
-  position,
-  alt,
-})
-const cover = (src, position, alt) => ({ src, position, alt })
-
-const HERO_PHOTOS = [
-  frame(IMAGES.workFridge, IMAGES.workFridgeSmall, 0.8803, '30% 30%', 'Technician in a blue Leomi uniform and yellow hard hat checking inside an open refrigerator, with his tool bag beside him'),
-  frame(IMAGES.workRefrigerant, IMAGES.workRefrigerantSmall, 0.75, '62% 55%', 'Technician in a high-visibility vest recharging the refrigerant on a refrigerator, with gauges and a vacuum pump on the floor'),
-  cover(IMAGES.washingRoom, '60% 55%', 'Front-loading washing machine in a bright laundry corner'),
-  frame(IMAGES.workWasher, IMAGES.workWasherSmall, 0.75, '50% 45%', 'Washing machine with its top panel removed for a repair'),
-  cover(IMAGES.gasCooktop, '50% 50%', 'Gas cooktop with pots on the stove in a busy home kitchen'),
-  frame(IMAGES.workCooker, IMAGES.workCookerSmall, 0.75, '50% 40%', 'Cooker taken apart for repair, with the hob lifted and the oven door open'),
-  cover(IMAGES.acOutdoor, '40% 45%', 'Air conditioner units mounted on an outside wall'),
-  frame(IMAGES.workMicrowave, IMAGES.workMicrowaveSmall, 0.7246, '45% 55%', 'Microwave oven opened up on a kitchen counter to reach its internal parts'),
+// Slide 0 is the portrait (never overlaid). The rest are the appliances we repair, linking to their pages.
+const HERO_SLIDES = [
+  {
+    src: IMAGES.technician,
+    alt: 'Leomi appliance repair technician in navy overalls and a blue hard hat, standing beside a washing machine and refrigerator',
+  },
+  ...['refrigerator-repair', 'washing-machine-repair', 'oven-cooktop-repair', 'air-conditioner-repair'].map((slug) => {
+    const sv = SERVICES.find((x) => x.slug === slug)
+    return { src: sv.image, alt: sv.imageAlt, position: sv.imagePosition, label: sv.name, icon: sv.icon, to: sv.path }
+  }),
 ]
 
 export default function Home() {
-  const { openBooking } = useBooking()
   return (
     <>
       <Seo
@@ -62,30 +47,57 @@ export default function Home() {
         path="/"
       />
 
-      {/* 2. HERO: full-width appliance photography */}
-      <HeroPhotoSlider slides={HERO_PHOTOS} labelledBy="hero-title">
-        <div className="hero__content">
-          <p className="hero__eyebrow">Leomi Appliances · Nairobi &amp; Kiambu</p>
-          <h1 id="hero-title" className="hero__title">
-            {'Expert Appliance Repair Services'.split(' ').map((w, i) => (
-              <span key={w + i} className="hero__word" style={{ '--i': i }}>{w}&nbsp;</span>
-            ))}
-            <span className="hero__accent">
-              {'You Can Trust.'.split(' ').map((w, i) => (
-                <span key={w} className="hero__word" style={{ '--i': i + 4 }}>{w}&nbsp;</span>
+      {/* 2. HERO */}
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="hero__disc" aria-hidden="true" />
+        <div className="container hero__grid">
+          <div className="hero__content">
+            <p className="hero__eyebrow">Leomi Appliances · Nairobi &amp; Kiambu</p>
+            <h1 id="hero-title" className="hero__title">
+              {'Expert Appliance Repair Services'.split(' ').map((w, i) => (
+                <span key={w + i} className="hero__word" style={{ '--i': i }}>{w}&nbsp;</span>
               ))}
-            </span>
-          </h1>
-          <p className="hero__text">
-            Fast, professional and affordable repairs for fridges, washing machines, cookers, ovens and more, by technicians who come to your home across Nairobi and Kiambu.
-          </p>
-          <p className="hero__open"><Clock size={16} aria-hidden="true" /> Open every day, including Sundays, 7:00 AM to 10:00 PM</p>
-          <div className="hero__actions">
-            <Button href="#booking" size="lg" icon={CalendarCheck} onClick={(e) => { e.preventDefault(); openBooking() }}>Book a Repair</Button>
-            <Button to="/services" size="lg" variant="outline-light" iconRight={ArrowRight}>Explore Our Services</Button>
+              <span className="hero__accent">
+                {'You Can Trust.'.split(' ').map((w, i) => (
+                  <span key={w} className="hero__word" style={{ '--i': i + 4 }}>{w}&nbsp;</span>
+                ))}
+              </span>
+            </h1>
+            <p className="hero__text">
+              Reliable, professional and affordable appliance repair services to keep your home running smoothly.
+            </p>
+            <div className="hero__actions">
+              <Button href="#book" size="lg" icon={CalendarCheck}>Book a Repair</Button>
+              <WhatsAppButton size="lg" message="Hello Leomi, I would like to book an appliance repair. Please assist me.">
+                Chat With Us on WhatsApp
+              </WhatsAppButton>
+            </div>
+            <dl className="hero__stats">
+              <div><dt>Years in repair</dt><dd><CountUp to={7} suffix="+" /></dd></div>
+              <div><dt>Appliance types</dt><dd><CountUp to={SERVICES.length} /></dd></div>
+              <div><dt>Quote first</dt><dd>Always</dd></div>
+            </dl>
+          </div>
+
+          <div className="hero__media">
+            <div className="hero__stage">
+              <span className="orbit orbit--a" aria-hidden="true" />
+              <span className="orbit orbit--b" aria-hidden="true" />
+              <div className="hero__photo">
+                <HeroSlideshow slides={HERO_SLIDES} />
+              </div>
+              <div className="float-card float-card--brand" aria-hidden="true">
+                <span className="float-card__dot"><Wrench size={18} /></span>
+                <span><strong>Leomi Appliances</strong><small>{SITE.tagline}</small></span>
+              </div>
+              <span className="float-tile float-tile--gold" aria-hidden="true"><Power size={26} /></span>
+              <span className="float-tile float-tile--white" aria-hidden="true"><Snowflake size={24} /></span>
+              <span className="float-tile float-tile--white2" aria-hidden="true"><ShieldCheck size={24} /></span>
+              <div className="float-chip" aria-hidden="true"><MapPin size={15} /> Nairobi and Kiambu County</div>
+            </div>
           </div>
         </div>
-      </HeroPhotoSlider>
+      </section>
 
       {/* BRANDS */}
       <section className="brands" aria-label="Brands we repair">
@@ -98,43 +110,6 @@ export default function Home() {
               </ul>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* 6. ABOUT */}
-      <section className="section section--navy about" id="about" aria-labelledby="about-title">
-        <div className="container about__grid">
-          <Reveal as="figure" x={-28} y={0} className="about__figure">
-            <div className="about__photo">
-              <img
-                src={IMAGES.technician}
-                alt="Portrait of the Leomi technician in navy overalls with a lanyard and a blue hard hat, holding a screwdriver"
-                width="900"
-                height="1200"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <figcaption><Wrench size={16} aria-hidden="true" /> The Leomi technician</figcaption>
-          </Reveal>
-          <Reveal x={28} y={0} className="about__content">
-            <h2 id="about-title" className="section-heading__title section-heading__title--light">About Leomi Appliances</h2>
-            <p className="lead-text lead-text--light">
-              Leomi Appliances Solutions is a home appliance repair team, and we have been in the business for 7 years. We repair and maintain the appliances that keep Kenyan households running, and we serve customers across Nairobi and Kiambu.
-            </p>
-            <p className="lead-text lead-text--light">
-              Our focus is simple: find out what is really wrong, tell you honestly what it will take to fix, and do the job properly.
-            </p>
-            <ul className="about__points">
-              <li><Wrench size={20} aria-hidden="true" /> Five appliance categories, from fridges to cooktops</li>
-              <li><ClipboardCheck size={20} aria-hidden="true" /> Diagnosis and a clear price before repair starts</li>
-              <li><ShieldCheck size={20} aria-hidden="true" /> Every repair tested before we leave</li>
-            </ul>
-            <div className="about__actions">
-              <Button to="/about" iconRight={ArrowRight}>More About Us</Button>
-              <WhatsAppButton />
-            </div>
-          </Reveal>
         </div>
       </section>
 
@@ -166,8 +141,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* BOOKING */}
-      <BookingSection />
+      {/* COMMON FAULTS */}
+      <section className="section section--soft" aria-labelledby="faults-title">
+        <div className="container">
+          <Reveal className="section-heading section-heading--center">
+            <p className="eyebrow">Common faults</p>
+            <h2 id="faults-title" className="section-heading__title">What is your appliance doing?</h2>
+            <p className="section-heading__text">Pick your appliance to see the problems we fix most often, and what to do while you wait for a technician.</p>
+          </Reveal>
+          <Reveal><FaultTabs /></Reveal>
+        </div>
+      </section>
 
       {/* 4. WHY CHOOSE */}
       <section className="section" aria-labelledby="why-title">
@@ -177,7 +161,7 @@ export default function Home() {
             <p className="section-heading__text">
               Reliability is the appointment we keep and the quote we explain before we start.
             </p>
-            <Button icon={CalendarCheck} onClick={() => openBooking()}>Book a Repair</Button>
+            <Button to="/contact" icon={CalendarCheck}>Book a Repair</Button>
           </Reveal>
           <Reveal><Slider label="Why choose Leomi" breakpoint="md" trackClassName="why__grid">
             {WHY_CHOOSE.map((w) => {
@@ -191,18 +175,6 @@ export default function Home() {
               )
             })}
           </Slider></Reveal>
-        </div>
-      </section>
-
-      {/* COMMON FAULTS */}
-      <section className="section section--soft" aria-labelledby="faults-title">
-        <div className="container">
-          <Reveal className="section-heading section-heading--center">
-            <p className="eyebrow">Common faults</p>
-            <h2 id="faults-title" className="section-heading__title">What is your appliance doing?</h2>
-            <p className="section-heading__text">Pick your appliance to see the problems we fix most often, and what to do while you wait for a technician.</p>
-          </Reveal>
-          <Reveal><FaultTabs /></Reveal>
         </div>
       </section>
 
@@ -245,6 +217,43 @@ export default function Home() {
             <Button to="/contact" icon={MessageSquareText}>Make an Enquiry</Button>
             <WhatsAppButton>Chat With Us</WhatsAppButton>
           </div>
+        </div>
+      </section>
+
+      {/* 6. ABOUT */}
+      <section className="section section--navy about" id="about" aria-labelledby="about-title">
+        <div className="container about__grid">
+          <Reveal as="figure" x={-28} y={0} className="about__figure">
+            <div className="about__photo">
+              <img
+                src={IMAGES.technician}
+                alt="Portrait of the Leomi technician in navy overalls with a lanyard and a blue hard hat, holding a screwdriver"
+                width="900"
+                height="1200"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption><Wrench size={16} aria-hidden="true" /> The Leomi technician</figcaption>
+          </Reveal>
+          <Reveal x={28} y={0} className="about__content">
+            <h2 id="about-title" className="section-heading__title section-heading__title--light">About Leomi Appliances</h2>
+            <p className="lead-text lead-text--light">
+              Leomi Appliances Solutions is a home appliance repair team, and we have been in the business for 7 years. We repair and maintain the appliances that keep Kenyan households running, and we serve customers across Nairobi and Kiambu.
+            </p>
+            <p className="lead-text lead-text--light">
+              Our focus is simple: find out what is really wrong, tell you honestly what it will take to fix, and do the job properly.
+            </p>
+            <ul className="about__points">
+              <li><Wrench size={20} aria-hidden="true" /> Five appliance categories, from fridges to cooktops</li>
+              <li><ClipboardCheck size={20} aria-hidden="true" /> Diagnosis and a clear price before repair starts</li>
+              <li><ShieldCheck size={20} aria-hidden="true" /> Every repair tested before we leave</li>
+            </ul>
+            <div className="about__actions">
+              <Button to="/about" iconRight={ArrowRight}>More About Us</Button>
+              <WhatsAppButton />
+            </div>
+          </Reveal>
         </div>
       </section>
 

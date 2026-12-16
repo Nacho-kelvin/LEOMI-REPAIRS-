@@ -6,7 +6,6 @@ import Logo from './Logo'
 import emblem from '../assets/images/leomi-emblem-480.webp'
 import Button from './Button'
 import WhatsAppButton from './WhatsAppButton'
-import { useBooking } from './BookingProvider'
 import { MORE_LINKS, NAV_LINKS, SITE, telLink } from '../config/site'
 
 const NAV_META = {
@@ -20,7 +19,6 @@ const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1
 
 export default function Header() {
   const [open, setOpen] = useState(false)
-  const { openBooking } = useBooking()
   const [scrolled, setScrolled] = useState(false)
   const { pathname } = useLocation()
   const toggleRef = useRef(null)
@@ -97,8 +95,8 @@ export default function Header() {
           <a className="header__phone" href={telLink} aria-label={`Call ${SITE.phoneDisplay}`}>
             <Phone size={18} aria-hidden="true" /> {SITE.phoneDisplay}
           </a>
-          <Button size="sm" className="header__cta" onClick={() => openBooking()}>
-            <span className="cta-long">Book an Appointment</span>
+          <Button to="/contact" size="sm" className="header__cta">
+            <span className="cta-long">Book a Repair</span>
             <span className="cta-short">Book</span>
           </Button>
           <button
@@ -178,7 +176,7 @@ export default function Header() {
                 ))}
               </motion.div>
               <motion.div className="mobile-panel__actions" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, duration: 0.45 }}>
-                <Button size="lg" full icon={CalendarCheck} onClick={() => { setOpen(false); openBooking() }}>Book an Appointment</Button>
+                <Button to="/contact" size="lg" full icon={CalendarCheck} onClick={() => setOpen(false)}>Book a Repair</Button>
                 <WhatsAppButton size="lg" full>Chat on WhatsApp</WhatsAppButton>
                 <a className="mobile-panel__phone" href={telLink}>
                   <Phone size={18} aria-hidden="true" /> {SITE.phoneDisplay}

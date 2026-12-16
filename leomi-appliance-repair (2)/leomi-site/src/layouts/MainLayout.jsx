@@ -7,12 +7,11 @@ import PageLoader from '../components/PageLoader'
 import { FloatingWhatsApp } from '../components/WhatsAppButton'
 import ScrollManager from '../components/ScrollManager'
 import { BackToTop, ScrollProgress } from '../components/ScrollUI'
-import BookingProvider from '../components/BookingProvider'
 
 export default function MainLayout() {
   const { pathname } = useLocation()
   return (
-    <BookingProvider>
+    <>
       <a className="skip-link" href="#main">Skip to main content</a>
       <ScrollManager />
       <ScrollProgress />
@@ -27,6 +26,6 @@ export default function MainLayout() {
       <Footer />
       <BackToTop />
       <FloatingWhatsApp />
-    </BookingProvider>
+    </>
   )
 }

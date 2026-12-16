@@ -9,8 +9,8 @@ export const SITE = {
   email: 'leomiappliancerepair@gmail.com',
   // Deliberately no street address or base town: the business keeps its location private.
   coverage: 'Nairobi and Kiambu County',
-  // Open every day of the week. Booking slots follow src/config/booking.js.
-  hours: [{ days: 'Every day', time: '7:00 AM – 10:00 PM' }],
+  // Open every day of the week, Sunday to Saturday.
+  hours: [{ days: 'Sunday to Saturday', time: '7:00 AM – 10:00 PM' }],
   // Optional: set VITE_FORMSPREE_ENDPOINT in .env (see .env.example).
   formEndpoint: (import.meta.env.VITE_FORMSPREE_ENDPOINT || '').trim(),
   // Optional: your Google Business "write a review" link. When set, a Review Us on Google button appears.

@@ -55,7 +55,7 @@ export default function ContactSection() {
               <span>
                 <small>Hours</small>
                 <strong>{SITE.hours[0].days}: {SITE.hours[0].time}</strong>
-                <em>Monday to Sunday, Sundays included</em>
+                <em>Open every day, Sundays included</em>
               </span>
             </li>
           </ul>
