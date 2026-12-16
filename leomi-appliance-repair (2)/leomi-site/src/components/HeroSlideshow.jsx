@@ -31,6 +31,12 @@ export default function HeroSlideshow({ slides }) {
     return () => clearTimeout(t)
   }, [playing, index, slides.length])
 
+  useEffect(() => {
+    const next = new Image()
+    next.decoding = 'async'
+    next.src = slides[(index + 1) % slides.length].src
+  }, [index, slides])
+
   // Remember the outgoing slide so it stays visible underneath until the new one has fully faded in (never a blank frame).
   const goTo = (next) => {
     setIndex((cur) => {
@@ -68,14 +74,18 @@ export default function HeroSlideshow({ slides }) {
             aria-label={`${i + 1} of ${slides.length}`}
             aria-hidden={i === index ? undefined : 'true'}
           >
-            <img
-              src={s.src}
-              alt={s.alt}
-              width="900"
-              height="1200"
-              style={s.position ? { objectPosition: s.position } : undefined}
-              {...(i === 0 ? { fetchpriority: 'high', decoding: 'async' } : { loading: 'eager', decoding: 'async' })}
-            />
+            {(i === index || i === prev) && (
+              <img
+                src={s.src}
+                alt={s.alt}
+                width="900"
+                height="1200"
+                style={s.position ? { objectPosition: s.position } : undefined}
+                loading="eager"
+                fetchpriority={i === 0 ? 'high' : 'auto'}
+                decoding="async"
+              />
+            )}
             {s.label && (
               <Link to={s.to} className="slide__tag" tabIndex={i === index ? 0 : -1}>
                 {Icon && <Icon size={18} aria-hidden="true" />} {s.label}
