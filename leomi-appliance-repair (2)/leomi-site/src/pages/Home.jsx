@@ -166,18 +166,18 @@ export default function Home() {
         </div>
       </section>
 
-      {/* BOOKING: dedicated animated calendar section */}
+      {/* BOOKING */}
       <BookingSection />
 
       {/* 4. WHY CHOOSE */}
-      <section className="section section--soft" aria-labelledby="why-title">
+      <section className="section" aria-labelledby="why-title">
         <div className="container why">
           <Reveal className="why__intro">
             <h2 id="why-title" className="section-heading__title">Why choose Leomi Appliances</h2>
             <p className="section-heading__text">
               Reliability is the appointment we keep and the quote we explain before we start.
             </p>
-            <Button href="#book" icon={CalendarCheck}>Book a Repair</Button>
+            <Button icon={CalendarCheck} onClick={() => openBooking()}>Book a Repair</Button>
           </Reveal>
           <Reveal><Slider label="Why choose Leomi" breakpoint="md" trackClassName="why__grid">
             {WHY_CHOOSE.map((w) => {
@@ -270,7 +270,7 @@ export default function Home() {
           </div>
         </section>
       ) : (
-        <section className="section section--soft feedback" aria-labelledby="feedback-title">
+        <section className="section feedback" aria-labelledby="feedback-title">
           <div className="container feedback__grid">
             <Reveal className="feedback__intro">
               <span className="feedback__icon"><MessageSquareText size={28} aria-hidden="true" /></span>

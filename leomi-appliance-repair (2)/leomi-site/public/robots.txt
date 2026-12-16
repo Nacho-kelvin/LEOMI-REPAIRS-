@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://leomi-repair.vercel.app/sitemap.xml
+Sitemap: https://www.leomiappliancerepair.co.ke/sitemap.xml

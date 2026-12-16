@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const ORIGIN = 'https://leomi-repair.vercel.app'
+const ORIGIN = 'https://www.leomiappliancerepair.co.ke'
 const BRAND = 'Leomi Appliances'
 const dist = fileURLToPath(new URL('../dist/', import.meta.url))
 const src = (p) => readFileSync(fileURLToPath(new URL(`../src/${p}`, import.meta.url)), 'utf8')
