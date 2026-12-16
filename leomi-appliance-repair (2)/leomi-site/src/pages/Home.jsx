@@ -27,16 +27,52 @@ const HERO_FACTS = [
   { icon: MapPin, text: 'Nairobi and Kiambu County' },
 ]
 
-// Slide 0 is the portrait (never overlaid). The rest are the appliances we repair, linking to their pages.
+// Lead with the technician portrait, then show actual repair work with links to relevant services.
 const HERO_SLIDES = [
   {
     src: IMAGES.technician,
     alt: 'Leomi appliance repair technician in navy overalls and a blue hard hat, standing beside a washing machine and refrigerator',
   },
-  ...['refrigerator-repair', 'washing-machine-repair', 'oven-cooktop-repair', 'air-conditioner-repair'].map((slug) => {
-    const sv = SERVICES.find((x) => x.slug === slug)
-    return { src: sv.image, alt: sv.imageAlt, position: sv.imagePosition, label: sv.name, icon: sv.icon, to: sv.path }
-  }),
+  {
+    src: IMAGES.workFridge,
+    alt: 'Leomi technician inspecting the inside of a refrigerator during a repair visit',
+    position: '30% 30%',
+    label: 'Refrigerator Repair',
+    icon: 'Refrigerator',
+    to: '/services/refrigerator-repair',
+  },
+  {
+    src: IMAGES.workRefrigerant,
+    alt: 'Leomi technician using gauges and a vacuum pump to recharge a refrigerator cooling system',
+    position: '62% 55%',
+    label: 'Refrigerator Repair',
+    icon: 'Refrigerator',
+    to: '/services/refrigerator-repair',
+  },
+  {
+    src: IMAGES.workWasher,
+    alt: 'Washing machine opened for inspection during a Leomi repair',
+    position: '50% 45%',
+    label: 'Washing Machine Repair',
+    icon: 'WashingMachine',
+    to: '/services/washing-machine-repair',
+  },
+  {
+    src: IMAGES.workCooker,
+    alt: 'Cooker opened for repair, with the hob lifted and oven door open',
+    position: '50% 40%',
+    label: 'Oven & Cooktop Repair',
+    icon: 'CookingPot',
+    to: '/services/oven-cooktop-repair',
+  },
+  {
+    src: IMAGES.workMicrowave,
+    alt: 'Microwave oven opened on a counter for a repair',
+    position: '45% 55%',
+    label: 'Microwave Repair',
+    icon: 'Microwave',
+    to: '/services/microwave-repair',
+  },
 ]
 
 export default function Home() {
