@@ -481,9 +481,6 @@ a.contact-link:hover .contact-link__icon { transform: scale(1.08); }
 .slide img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
 @media (min-width: 900px) { .slide:first-child img { object-position: 50% 50%; } }
 @media (max-width: 899px) { .slide:first-child img { object-position: 50% 12%; } }
-.slide.is-active img { animation: slow-zoom 7s ease-out both; }
-@keyframes slow-zoom { from { transform: scale(1.04); } to { transform: scale(1); } }
-
 /* service label sits top-left, away from the controls; the portrait slide has none */
 .slide__tag {
   position: absolute;
@@ -546,7 +543,6 @@ a.contact-link:hover .contact-link__icon { transform: scale(1.08); }
 .slideshow__dot.is-active::after { width: 20px; background: var(--gold); }
 
 @media (prefers-reduced-motion: reduce) {
-  .slide.is-active img { animation: none; }
   .slide, .slide.is-active { transition-duration: 0.01ms; }
 }
 .slide:first-child.is-active img { animation: none; }
@@ -881,11 +877,7 @@ a.contact-link:hover .contact-link__icon { transform: scale(1.08); }
 }
 .why__item:hover, .feature-card:hover { border-color: rgba(201, 173, 117, 0.7); }
 
-/* header shrink on scroll */
-.header__inner { transition: min-height 0.3s var(--ease); }
-.header.is-scrolled .header__inner { min-height: 72px; }
-.header.is-scrolled .logo--header img { height: 40px; }
-.logo--header img { transition: height 0.3s var(--ease); }
+/* Keep the header height fixed while scrolling to prevent layout jitter. */
 
 .scroll-progress {
   position: fixed;
@@ -932,10 +924,6 @@ a.contact-link:hover .contact-link__icon { transform: scale(1.08); }
 .footer__cta-title { font-size: clamp(1.4rem, 3vw, 2rem); color: #fff; margin-bottom: 6px; }
 .footer__cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 @media (min-width: 860px) { .footer__cta { grid-template-columns: 1fr auto; } }
-
-/* floating WhatsApp: gentle attention pulse */
-.whatsapp-fab { animation: fab-pulse 3.2s ease-in-out 2s infinite; }
-@keyframes fab-pulse { 0%, 100% { box-shadow: 0 10px 26px rgba(9, 19, 47, 0.32), 0 0 0 0 rgba(21, 138, 74, 0.45); } 60% { box-shadow: 0 10px 26px rgba(9, 19, 47, 0.32), 0 0 0 16px rgba(21, 138, 74, 0); } }
 
 @media (prefers-reduced-motion: reduce) {
   .orbit, .float-card, .float-tile, .float-chip, .whatsapp-fab { animation: none; }
